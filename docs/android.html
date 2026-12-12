@@ -71,6 +71,25 @@
       </div>
     </section>
 
+    <section id="bringup">
+      <h2>How Android 15 TV came together</h2>
+      <p>The SP8096 shipped on Android 7.1.1 with Linux 3.18 and no official source tree. Getting LineageOS 22.2 (Android 15) booting smoothly took stitching together compatible Snapdragon 820 pieces and hunting down every phone-centric quirk on the desk:</p>
+      <div class="story-list">
+        <div class="story-item">
+          <h3><span class="story-num">1</span>Donor grafting + a clean 28-patch Linux <code>4.4.302</code> kernel</h3>
+          <p>We paired an LG G5 (<code>h850</code>) LineageOS 22.2 system image with Xiaomi Mi 5 (<code>gemini</code>) Wi-Fi/BT HALs on top of 28 clean kernel patches against LineageOS's <code>msm8996</code> tree. Driving TLMM <code>GPIO 127</code> high unlocked edge <code>HDMI 1</code> at 4K@60 Hz, and stripping LG's hardcoded <code>#define BLOCK_CEC</code> in <code>mdss_hdmi_tx.c</code> (<code>0021</code>) let our tiny <code>pod-cec-daemon</code> translate TV remote buttons straight into Android D-pad events.</p>
+        </div>
+        <div class="story-item">
+          <h3><span class="story-num">2</span>Breaking out of smartphone thermal &amp; clock limits</h3>
+          <p>Early builds felt sluggish even though the cast heatsink was barely warm. Tracing <code>thermal-engine</code> revealed smartphone skin/eMMC rules pinning LITTLE cores at <code>1190 MHz</code>, BIG cores at <code>1478 MHz</code>, and Adreno 530 at <code>133 MHz</code>. Replacing those with <code>quiet_therm</code> board guards and <code>250 ms</code> SoC loops unlocked full clocks cleanly.</p>
+        </div>
+        <div class="story-item">
+          <h3><span class="story-num">3</span>Real-world TV bench fixes (AV1, volume, RIL spam)</h3>
+          <p>Living-room testing caught three annoyances that never show up on a phone: Android 15's software <code>dav1d</code> AV1 decoder made SmartTube stutter until we disabled it so apps negotiate Venus hardware H.264/HEVC/VP9; fresh installs defaulted to phone media volume <code>5/15</code> (<code>-33 dB</code>, sounding mute on TV) until we pinned <code>15/15</code>; and donor cellular XMLs caused <code>com.android.phone</code> ANRs until <code>ro.radio.noril=yes</code> silenced them.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="tuning">
       <h2><code>v0.2.0</code> performance &amp; thermal fix</h2>
       <p>Stock <code>msm8996</code> thermal configs were written for thin smartphones: <code>SKIN_MSM_THERM</code> and <code>EMMC_THERM</code> throttled LITTLE CPUs to <code>1190.4 MHz</code>, BIG CPUs to <code>1478.4 MHz</code>, and pinned the Adreno 530 GPU down at <code>133 MHz</code>. In <code>v0.2.0</code>, replacing those rules with SP8096 <code>quiet_therm</code> board guards and <code>250 ms</code> SoC thermal loops (<code>thermal-engine-8996.conf</code> + <code>init.power.sh</code>) unlocked full clocks cleanly:</p>
@@ -120,6 +139,7 @@
       <ul>
         <li><strong>Source-only distribution:</strong> Because donor vendor files from LG (<code>h850</code>) and Xiaomi (<code>gemini</code>) cannot be redistributed, the repo provides clean <code>0001-0028</code> kernel patches, packing scripts (<code>pack-pod-boot.py</code>, <code>pack-los22-recovery.sh</code>), HAL patcher (<code>patch-los22-pod-hals.sh</code>), and <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android/blob/main/docs/BUILD.md">step-by-step build instructions</a>.</li>
         <li><strong>H.264 / HEVC vs. AV1 playback &amp; post-<code>v0.2.0</code> fixes:</strong> Snapdragon 820 (<code>APQ8096</code>) has Venus hardware video decode for <strong>H.264</strong>, <strong>HEVC (H.265)</strong>, and <strong>VP9</strong> up to 4K@60 Hz, with no hardware AV1 decoder. On <code>Solstice-Pod-Android</code> <code>main</code>, <code>patch-los22-pod-hals.sh</code> automatically disables Android 15's software AV1 decoders so apps like SmartTube and Plex select Venus hardware decode cleanly, sets full-scale <code>15/15</code> HDMI media volume by default, sets <code>ro.radio.noril=yes</code> to stop background telephony ANRs, and silences <code>dmesg</code> hot-plug polling spam.</li>
+        <li><strong>Streaming apps &amp; DRM reality check:</strong> Plex, SmartTube, Kodi, Jellyfin, Moonlight, and retro emulators run smoothly using Qualcomm Venus hardware decode. Official DRM-locked apps like Netflix, Max, or Disney+ require Widevine L1 and Play Integrity attestation, which unlocked donor builds do not provide.</li>
         <li><strong>Wi-Fi Tx rate display:</strong> On Linux 4.4 <code>ath10k</code>, idle <code>cmd wifi status</code> often reports <code>Tx: 1 Mbps</code> because <code>mac80211</code> falls back to a legacy beacon/rate entry when no active data TX sample has updated <code>last_rate</code>. Rx negotiates normally up to <code>866 Mbps</code> on 5 GHz 80 MHz channels.</li>
         <li><strong>Front HDMI-IN &amp; OpenPod status:</strong> <code>TC358840</code> 1080p60 video + stereo audio capture works at the kernel/CLI level (<code>tools/hdmi-in/</code>). Wireless screen sharing works out of the box via <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod/releases/tag/v1.0.0">OpenPod v1.0.0</a>, and full Phase 2 front-panel HDMI-IN support (daemon, TV-matched auto-EDID, foreground <code>AudioTrack</code>, and stage/idle controls) is now implemented and hardware-verified on <code>OpenPod</code> <code>main</code> for the camera-enabled Android 15 kernel; for turnkey Linux <code>TC358840</code> V4L2/ALSA capture, use <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/tree/main/hdmi-capture">Solstice-Pod-Linux <code>hdmi-capture/</code></a>.</li>
       </ul>

@@ -35,8 +35,8 @@
           <span class="pill blue">Mainline Linux 6.12 LTS</span>
           <span class="pill green">OpenPod + Pod Patcher</span>
         </div>
-        <p>Surplus <strong>Mersive Solstice Pod Gen3</strong> units are quiet, matte-black conference-room boxes built around a Qualcomm Snapdragon 820 (<code>APQ8096</code> / Inforce <code>MER-6641</code>). When licenses expire, they usually sit in e-waste bins running locked Android 7.1.1 on Linux 3.18.</p>
-        <p>This hub ties together four open-source projects so you can inspect the board safely, pick an OS path, flash or RAM-boot with <strong>Pod Patcher</strong>, and switch setups anytime without touching factory calibration.</p>
+        <p>Surplus <strong>Mersive Solstice Pod Gen3</strong> units are quiet, matte-black conference-room boxes built around a Qualcomm Snapdragon 820 (<code>APQ8096</code> / Inforce <code>MER-6641</code>). When licenses expire, they usually land in e-waste bins stuck on locked Android 7.1.1 and Linux 3.18.</p>
+        <p>What started as cracking open one retired box on the bench turned into four open-source code repositories and an ongoing 3D-printed enclosure track. This hub puts the whole journey in one place so you can inspect the board safely, pick an OS path, flash or RAM-boot with <strong>Pod Patcher</strong>, and switch setups anytime without touching factory calibration.</p>
       </div>
       <figure class="hero-card">
         <img src="images/solstice-pod-gen3-stock.png" alt="Mersive Solstice Pod Gen3 (SP8096) front panel">
@@ -45,9 +45,36 @@
       </figure>
     </div>
 
+    <section id="journey">
+      <h2>How this project unfolded</h2>
+      <p>Nothing here came from a vendor SDK. Every working piece came from opening a Pod on the desk, reading serial logs, hitting real walls, and documenting what actually held up on physical hardware:</p>
+      <div class="story-list">
+        <div class="story-item">
+          <h3><span class="story-num">1</span>Teardown, hidden <code>VOL-</code> &amp; <code>P9</code> UART</h3>
+          <p>The stock case has zero external buttons, so the first win was peeling the 4 rubber feet to find internal <code>S3</code> (<code>VOL-</code>) right beside front USB-C, wiring an FT232H breakout onto <code>P9</code> UART for early kernel traces, and mapping Qualcomm's hard <code>32 MB</code> <code>aboot</code> boot-image wall.</p>
+        </div>
+        <div class="story-item">
+          <h3><span class="story-num">2</span>Android 15 TV (<code>Solstice-Pod-Android</code>)</h3>
+          <p>Grafting LG G5 (<code>h850</code>) system images with Xiaomi Mi 5 (<code>gemini</code>) Wi-Fi/BT HALs onto a clean 28-patch Linux <code>4.4.302</code> kernel brought up 4K@60 HDMI 1 (<code>GPIO 127</code>) and native HDMI-CEC (removing LG's <code>#define BLOCK_CEC</code>). Swapping out smartphone thermal rules that had pinned the Adreno 530 at <code>133 MHz</code> cut cold boot by 33 seconds and dropped UI jank from <code>43%</code> to <code>5%</code>.</p>
+        </div>
+        <div class="story-item">
+          <h3><span class="story-num">3</span>Mainline Linux <code>6.12.22</code> &amp; 5-Pod PoE+ Cluster</h3>
+          <p>Moving past Linux 4.4 meant patching mainline <code>arm-smmu</code> (<code>qcom,skip-init</code>) to stop TrustZone XPU resets, fixing <code>fbdev</code> VRAM ops, tracing <code>TC358840</code> HDMI-IN audio to <code>QUAT_MI2S</code>, and wiring five Pods over PoE+ into a 20-core Docker Swarm, OpenMPI, and distributed <code>llama.cpp</code> cluster.</p>
+        </div>
+        <div class="story-item">
+          <h3><span class="story-num">4</span>Pod Patcher &amp; OpenPod</h3>
+          <p>To keep people from fighting manual shell scripts, <strong>Pod Patcher</strong> wrapped backups, flashing, and app/Docker provisioning into one cross-platform Rust GUI. For local presentation rooms, <strong>OpenPod</strong> grew from a quick web prototype into a self-contained Android TV APK with a bundled Go server, scan-and-join WebRTC, Phase 2 HDMI-IN, and Dual-Display.</p>
+        </div>
+        <div class="story-item">
+          <h3><span class="story-num">5</span>C64C Resin Enclosure (in progress)</h3>
+          <p>Because the stock shell hides <code>VOL-</code> under 4 screws, we mapped the <code>MER-6641</code> PCB and cast heatsink into a 1986 C64C-inspired resin wedge with external 3-key L-foot plungers. The first physical fit-check print is already feeding real dimensional fixes into v2.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="paths">
       <h2>Pick your path</h2>
-      <p>Every Pod Gen3 starts with the same hardware and the same safety net: keep <code>persist</code>, <code>modem</code>, and <code>bt_firmware</code> intact so Wi-Fi/BT MAC addresses and calibration never get lost. From there, choose what fits what you want the box to do:</p>
+      <p>Every Pod Gen3 starts with the same hardware and the same safety net: keep <code>persist</code>, <code>modem</code>, and <code>bt_firmware</code> intact so Wi-Fi/BT MAC addresses and calibration never get lost. From there, pick the setup or hardware track that fits what you want to build:</p>
       <div class="grid-2">
         <div class="card">
           <div>
@@ -99,13 +126,13 @@
 
         <div class="card">
           <div>
-            <span class="tag">Hardware &amp; CAD</span>
+            <span class="tag">Hardware &amp; CAD (In Progress)</span>
             <h3 style="margin-top: 10px;">3D-Printed C64C Enclosure &amp; PCB Measurements</h3>
-            <p>Ruler-calibrated <code>MER-6641</code> PCB coordinates (<code>158.75 x 79.38 mm</code>), seated heatsink clearance map, and SLA-resin Variation D2 wedge STLs with a screwless top and 3-key L-foot plungers over <code>VOL+</code>/<code>VOL-</code>/<code>PWR</code>.</p>
+            <p>Photo-calibrated <code>MER-6641</code> PCB coordinates (<code>158.75 x 79.38 mm</code>), seated heatsink clearance map, and SLA-resin Variation D2 wedge STLs with a screwless top and 3-key L-foot plungers over <code>VOL+</code>/<code>VOL-</code>/<code>PWR</code> (v1 fit-check printed; v2 refinement underway).</p>
           </div>
           <div class="card-links">
             <a href="enclosure.html#measurements">See PCB measurements</a>
-            <a href="enclosure.html#downloads">Get M7 resin STLs</a>
+            <a href="enclosure.html#downloads">View v1 STLs &amp; status</a>
           </div>
         </div>
       </div>

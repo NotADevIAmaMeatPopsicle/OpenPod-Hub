@@ -56,6 +56,7 @@
 
     <section id="recovery">
       <h2>Critical safety rules</h2>
+      <p>Every rule below comes straight from bench bring-up across five physical Pods. Keeping these guardrails in place let us swap units back and forth between Android 15 TV and Mainline Linux 6.12 dozens of times without bricking a board or losing factory Wi-Fi/Bluetooth calibration:</p>
       <div class="callout warn">
         <strong>Never overwrite factory partitions:</strong> Leave <code>persist</code>, <code>modem</code>, <code>bt_firmware</code>, <code>modemst1</code>, <code>modemst2</code>, and <code>aboot</code> untouched during OS installs or upgrades. Back them up once to safe storage with SHA-256 checksums before making changes.
       </div>

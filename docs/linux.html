@@ -58,6 +58,25 @@
       </div>
     </section>
 
+    <section id="story">
+      <h2>How mainline <code>6.12</code> &amp; the cluster came up</h2>
+      <p>Getting a modern mainline kernel onto an APQ8096 board with locked Qualcomm TrustZone firmware meant solving a string of very specific hardware walls on <code>P9</code> serial:</p>
+      <div class="story-list">
+        <div class="story-item">
+          <h3><span class="story-num">1</span>Stopping TrustZone SMMU resets &amp; broken framebuffers</h3>
+          <p>Early 6.12 boots died inside TrustZone XPU traps whenever <code>arm-smmu</code> tried to reset protected registers. Adding <code>qcom,skip-init</code> and <code>qcom,no-smr-check</code> (<code>0004</code>, matching stock Linux 4.4) let <code>mdp_smmu</code> attach cleanly with zero faults, and a 1-word <code>FB_GEN_DEFAULT_DEFERRED_IOMEM_OPS</code> fix (<code>0001</code>) cleared the VRAM framebuffer crash so XFCE came up over native HDMI.</p>
+        </div>
+        <div class="story-item">
+          <h3><span class="story-num">2</span>Fixing identical Ethernet MACs &amp; 1970 Swarm certificates</h3>
+          <p>When five Pods plugged into the same PoE+ switch, blank <code>AR8151</code> EEPROMs gave every worker the same fallback MAC address until we pinned unique per-node <code>systemd-networkd</code> <code>.link</code> files. On cold reboots, Docker Swarm also rejected its own TLS certificates against the board's <code>1970</code> pre-NTP clock until we gated Docker behind <code>systemd-time-wait-sync</code>.</p>
+        </div>
+        <div class="story-item">
+          <h3><span class="story-num">3</span>Respecting the <code>cpr3</code> voltage rail</h3>
+          <p>Because mainline Linux does not yet drive APQ8096's closed-loop <code>cpr3</code> voltage scaling on this board, stable <code>linux-v0.1.1</code> keeps CPU clocks conservatively capped at <code>729.6 MHz</code> (<code>980 mV</code>) and GPU at <code>214 MHz</code>. Our experimental <code>cpu-opp-thermal</code> track unlocks <code>1.24 GHz</code> nominal OPPs with a <code>65 °C</code> passive cooling loop for single-Pod RAM-boot testing.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="hdmi-in">
       <h2>Front-panel HDMI-IN (<code>TC358840</code> video + stereo audio)</h2>
       <p>Getting the front HDMI input port capturing smoothly on mainline Linux required bringing up Toshiba's <code>TC358840</code> CSI-2 bridge alongside Qualcomm's <code>qcom-camss</code> pipeline (<code>CSIPHY0 -&gt; CSID0 -&gt; ISPIF0 -&gt; VFE0 RDI0</code> at <code>360 MHz</code> CSI-2 DDR) and discovering that the bridge's I2S master lines are physically wired to APQ8096 <strong><code>QUAT_MI2S</code></strong> (<code>gpio57</code> MCLK, <code>gpio58</code> BCLK, <code>gpio59</code> WS, <code>gpio60</code> SD0).</p>

@@ -63,6 +63,25 @@
       </div>
     </section>
 
+    <section id="mapping">
+      <h2>How we mapped the board</h2>
+      <p>Because Mersive and Inforce never published schematics for the <code>MER-6641</code>, every pin and bus below had to be proved on a live desk unit instead of guessed from DragonBoard 820c references:</p>
+      <div class="story-list">
+        <div class="story-item">
+          <h3><span class="story-num">1</span>Boot traces over <code>P9</code> UART</h3>
+          <p>Clipping an FT232H breakout onto <code>P9</code> (<code>TX</code> / <code>GND</code>) gave us raw Little Kernel (<code>aboot</code>) and earlycon kernel logs. That immediately exposed the exact Qualcomm board/PMIC IDs, the hard <code>32 MB</code> boot-image limit, and why early mainline kernels tripped TrustZone SMMU resets.</p>
+        </div>
+        <div class="story-item">
+          <h3><span class="story-num">2</span>Proving video &amp; audio wiring on live silicon</h3>
+          <p>Edge <code>HDMI 1</code> stayed dark until we drove TLMM <code>GPIO 127</code> high on boot. On the front panel, getting <code>TC358840</code> HDMI-IN video working over <code>CSI0</code> was only half the job: capturing stereo audio required tracing the bridge's I2S master lines to <code>QUAT_MI2S</code> (<code>gpio57-60</code>) instead of the primary/secondary MI2S buses.</p>
+        </div>
+        <div class="story-item">
+          <h3><span class="story-num">3</span>Separating real headers from dead DT leftovers</h3>
+          <p>Parsing the factory DTB showed leftover entries for an SD controller (<code>SDC2</code>) and a spare <code>PCIe1</code> root port, which made expansion look tempting on paper. Comparing those against powered-off continuity checks and both sides of the PCB confirmed no physical microSD or M.2/PCIe storage routing is proven on <code>MER-6641</code>, steering Linux storage expansion cleanly to internal eMMC or a rear SuperSpeed USB 3.0 SSD.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="io">
       <h2>Subsystems &amp; I/O inventory</h2>
       <div class="table-wrap">
@@ -138,6 +157,11 @@
         <li><strong><code>P11-P16</code> (silkscreened <code>WD, WD, FUB, FUB, MUX, MUX</code>) to rear unpopulated <code>SW1</code> (<code>MUX, FUB, BC3, BC1</code>):</strong> Unpowered low-ohm continuity measurements (<code>200 Ω</code> range, probe-lead baseline <code>0.6-0.7 Ω</code>, temporary orientation labels <code>L1-L4</code> / <code>R1-R4</code>) measured <code>P13 -&gt; SW1 L2</code> at <code>1.1 Ω</code>, <code>P14 -&gt; SW1 R2</code> at <code>1.1 Ω</code>, <code>P15 -&gt; SW1 L1</code> at <code>1.2 Ω</code>, and <code>P16 -&gt; SW1 R1</code> at <code>1.1 Ω</code>.</li>
         <li><strong>Unverified footprints:</strong> <code>P10</code> (<code>2x5</code> header), <code>P2-P6</code> (5-hole row), unpopulated rear BGA <code>U44</code>, 8-lead <code>U45</code>, <code>S7</code>, <code>J13</code>, and rear test points (<code>TP18-TP93</code>) are visual observations only. Never bridge or apply voltage to unverified pads or <code>J13</code>.</li>
       </ul>
+      <figure class="photo" style="margin: 18px 0;">
+        <img src="images/pcb-bottom-full.jpg" alt="Underside of the SP8096 PCB showing U39 eMMC, unpopulated U44 BGA, SW1 footprint, and 2R2/1R3 inductors">
+        <figcaption><strong>PCB underside (<code>SFMLB-B</code>)</strong>Shows <code>U39</code> (16 GB eMMC), unpopulated BGA <code>U44</code>, <code>SW1</code> (<code>MUX/FUB/BC3/BC1</code>), <code>S7</code>, <code>U45</code>, <code>J13</code>, and the <code>2R2</code>/<code>1R3</code> power inductors.</figcaption>
+      </figure>
+
       <div class="callout warn">
         <strong>Storage &amp; expansion note:</strong> While the factory DT contains reference entries for <code>sdhci@74a4900</code> (<code>SDC2</code>) and <code>pcie@00608000</code> (<code>PCIe1</code>), no physical microSD socket or PCIe SSD lane routing is proven on <code>MER-6641</code>. For extra Linux storage, use internal <code>userdata</code>/<code>sti</code> eMMC partitions or a verified <strong>SuperSpeed USB 3.0 SSD</strong> on the rear Type-A ports (legacy USB 2.0 flash drives top out around <code>~24 MB/s</code> sequential read vs. <code>~136 MB/s</code> on internal eMMC).
       </div>
