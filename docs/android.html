@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Android 15 TV (Solstice-Pod-Android v0.2.0) · Solstice Pod Hub</title>
+  <title>Android 15 TV (OpenPod-Android v0.2.0) · OpenPod Hub</title>
   <meta name="description" content="Android 15 (LineageOS 22.2) TV port for Mersive Solstice Pod Gen3 (SP8096): 4K@60 HDMI, HDMI-CEC remote, unlocked thermal/power clocks, and reproducible build instructions.">
+  <link rel="icon" type="image/png" href="images/openpod-seed-pod.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="index.html">Solstice Pod <span>Hub</span></a>
+      <a class="brand" href="index.html"><img src="images/openpod-seed-pod.png" alt="" width="26" height="26">OpenPod <span>Hub</span></a>
       <nav class="nav-links">
         <a href="index.html">Start Here</a>
         <a href="hardware.html">Hardware</a>
         <a href="android.html" class="active">Android 15 TV</a>
         <a href="linux.html">Linux 6.12</a>
-        <a href="tools.html">Tools &amp; OpenPod</a>
+        <a href="tools.html">Patcher &amp; Conference</a>
         <a href="enclosure.html">3D Enclosure</a>
         <a href="safety.html">Safety &amp; FAQ</a>
-        <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Hub">GitHub</a>
+        <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Hub">GitHub</a>
       </nav>
     </div>
   </header>
@@ -27,7 +28,7 @@
   <main class="wrap">
     <div class="hero compact">
       <div>
-        <h1>Android 15 TV (<code>Solstice-Pod-Android v0.2.0</code>)</h1>
+        <h1>Android 15 TV (<code>OpenPod-Android v0.2.0</code>)</h1>
         <p class="subtitle">LineageOS 22.2 paired with a clean 28-patch Linux <code>4.4.302-podmin+</code> kernel, native HDMI-CEC, and unlocked TV thermal/clock profiles.</p>
         <div class="pills">
           <span class="pill green">4K@60 Hz HDMI 1</span>
@@ -137,14 +138,14 @@
     <section id="notes">
       <h2>Practical notes &amp; known boundaries</h2>
       <ul>
-        <li><strong>Source-only distribution:</strong> Because donor vendor files from LG (<code>h850</code>) and Xiaomi (<code>gemini</code>) cannot be redistributed, the repo provides clean <code>0001-0028</code> kernel patches, packing scripts (<code>pack-pod-boot.py</code>, <code>pack-los22-recovery.sh</code>), HAL patcher (<code>patch-los22-pod-hals.sh</code>), and <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android/blob/main/docs/BUILD.md">step-by-step build instructions</a>.</li>
-        <li><strong>H.264 / HEVC vs. AV1 playback &amp; post-<code>v0.2.0</code> fixes:</strong> Snapdragon 820 (<code>APQ8096</code>) has Venus hardware video decode for <strong>H.264</strong>, <strong>HEVC (H.265)</strong>, and <strong>VP9</strong> up to 4K@60 Hz, with no hardware AV1 decoder. On <code>Solstice-Pod-Android</code> <code>main</code>, <code>patch-los22-pod-hals.sh</code> automatically disables Android 15's software AV1 decoders so apps like SmartTube and Plex select Venus hardware decode cleanly, sets full-scale <code>15/15</code> HDMI media volume by default, sets <code>ro.radio.noril=yes</code> to stop background telephony ANRs, and silences <code>dmesg</code> hot-plug polling spam.</li>
+        <li><strong>Source-only distribution:</strong> Because donor vendor files from LG (<code>h850</code>) and Xiaomi (<code>gemini</code>) cannot be redistributed, the repo provides clean <code>0001-0028</code> kernel patches, packing scripts (<code>pack-pod-boot.py</code>, <code>pack-los22-recovery.sh</code>), HAL patcher (<code>patch-los22-pod-hals.sh</code>), and <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Android/blob/main/docs/BUILD.md">step-by-step build instructions</a>.</li>
+        <li><strong>H.264 / HEVC vs. AV1 playback &amp; post-<code>v0.2.0</code> fixes:</strong> Snapdragon 820 (<code>APQ8096</code>) has Venus hardware video decode for <strong>H.264</strong>, <strong>HEVC (H.265)</strong>, and <strong>VP9</strong> up to 4K@60 Hz, with no hardware AV1 decoder. On <code>OpenPod-Android</code> <code>main</code>, <code>patch-los22-pod-hals.sh</code> automatically disables Android 15's software AV1 decoders so apps like SmartTube and Plex select Venus hardware decode cleanly, sets full-scale <code>15/15</code> HDMI media volume by default, sets <code>ro.radio.noril=yes</code> to stop background telephony ANRs, and silences <code>dmesg</code> hot-plug polling spam.</li>
         <li><strong>Streaming apps &amp; DRM reality check:</strong> Plex, SmartTube, Kodi, Jellyfin, Moonlight, and retro emulators run smoothly using Qualcomm Venus hardware decode. Official DRM-locked apps like Netflix, Max, or Disney+ require Widevine L1 and Play Integrity attestation, which unlocked donor builds do not provide.</li>
         <li><strong>Wi-Fi Tx rate display:</strong> On Linux 4.4 <code>ath10k</code>, idle <code>cmd wifi status</code> often reports <code>Tx: 1 Mbps</code> because <code>mac80211</code> falls back to a legacy beacon/rate entry when no active data TX sample has updated <code>last_rate</code>. Rx negotiates normally up to <code>866 Mbps</code> on 5 GHz 80 MHz channels.</li>
-        <li><strong>Front HDMI-IN &amp; OpenPod status:</strong> <code>TC358840</code> 1080p60 video + stereo audio capture works at the kernel/CLI level (<code>tools/hdmi-in/</code>). Wireless screen sharing works out of the box via <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod/releases/tag/v1.0.0">OpenPod v1.0.0</a>, and full Phase 2 front-panel HDMI-IN support (daemon, TV-matched auto-EDID, foreground <code>AudioTrack</code>, and stage/idle controls) is now implemented and hardware-verified on <code>OpenPod</code> <code>main</code> for the camera-enabled Android 15 kernel; for turnkey Linux <code>TC358840</code> V4L2/ALSA capture, use <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/tree/main/hdmi-capture">Solstice-Pod-Linux <code>hdmi-capture/</code></a>.</li>
+        <li><strong>Front HDMI-IN &amp; OpenPod status:</strong> <code>TC358840</code> 1080p60 video + stereo audio capture works at the kernel/CLI level (<code>tools/hdmi-in/</code>). Wireless screen sharing works out of the box via <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Conference/releases/tag/v1.0.0">OpenPod v1.0.0</a>, and full Phase 2 front-panel HDMI-IN support (daemon, TV-matched auto-EDID, foreground <code>AudioTrack</code>, and stage/idle controls) is now implemented and hardware-verified on <code>OpenPod</code> <code>main</code> for the camera-enabled Android 15 kernel; for turnkey Linux <code>TC358840</code> V4L2/ALSA capture, use <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Linux/tree/main/hdmi-capture">OpenPod-Linux <code>hdmi-capture/</code></a>.</li>
       </ul>
       <div class="callout">
-        <strong>Ready to build and flash?</strong> Start with <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android/blob/main/docs/BUILD.md"><code>docs/BUILD.md</code></a> to generate your three signed images, then flash and provision them with <a href="tools.html#patcher">Pod Patcher v0.2.2</a>.
+        <strong>Ready to build and flash?</strong> Start with <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Android/blob/main/docs/BUILD.md"><code>docs/BUILD.md</code></a> to generate your three signed images, then flash and provision them with <a href="tools.html#patcher">OpenPod Patcher v0.2.2</a>.
       </div>
     </section>
   </main>

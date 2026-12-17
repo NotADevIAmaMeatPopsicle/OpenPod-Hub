@@ -1,6 +1,6 @@
 # Legal & Licensing Notice
 
-This repository hosts the static **Solstice Pod Hub** documentation site and shared hardware/ecosystem guide for reclaiming the **Mersive Solstice Pod Gen3 (`SP8096`)**.
+This repository hosts the static **OpenPod Hub** documentation site and shared hardware/ecosystem guide for reclaiming the **Mersive Solstice Pod Gen3 (`SP8096`)**.
 
 ## What Is NOT Included
 - No proprietary Qualcomm, Mersive, LG, or Xiaomi firmware blobs, ACDB files, or vendor binaries.
@@ -8,7 +8,7 @@ This repository hosts the static **Solstice Pod Hub** documentation site and sha
 
 ## Component Licenses
 - Documentation pages, stylesheets, and hub scripts in this repository are licensed under the **Apache License 2.0** (see [`LICENSE`](LICENSE)).
-- Linked code repositories (**Solstice-Pod-Android**, **Solstice-Pod-Linux**, **OpenPod**, and **Pod-Patcher**) carry their own `LICENSE` and `NOTICE.md` files.
+- Linked code repositories (**OpenPod-Android**, **OpenPod-Linux**, **OpenPod**, and **OpenPod-Patcher**) carry their own `LICENSE` and `NOTICE.md` files.
 
 ## Reference Images & Trademarks
 - Front and rear enclosure reference images (`docs/images/solstice-pod-gen3-stock.png` and `docs/images/solstice-pod-gen3-rear.png`) are from Mersive Technologies hardware documentation and are used solely for hardware identification.

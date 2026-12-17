@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mainline Linux 6.12 &amp; Cluster · Solstice Pod Hub</title>
+  <title>Mainline Linux 6.12 &amp; Cluster · OpenPod Hub</title>
   <meta name="description" content="Mainline Linux 6.12.22 LTS on Mersive Solstice Pod Gen3 (SP8096): Debian 12 XFCE, Docker CE, live TC358840 1080p60 + stereo HDMI-IN capture, and 5-Pod cluster benchmarks.">
+  <link rel="icon" type="image/png" href="images/openpod-seed-pod.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="index.html">Solstice Pod <span>Hub</span></a>
+      <a class="brand" href="index.html"><img src="images/openpod-seed-pod.png" alt="" width="26" height="26">OpenPod <span>Hub</span></a>
       <nav class="nav-links">
         <a href="index.html">Start Here</a>
         <a href="hardware.html">Hardware</a>
         <a href="android.html">Android 15 TV</a>
         <a href="linux.html" class="active">Linux 6.12</a>
-        <a href="tools.html">Tools &amp; OpenPod</a>
+        <a href="tools.html">Patcher &amp; Conference</a>
         <a href="enclosure.html">3D Enclosure</a>
         <a href="safety.html">Safety &amp; FAQ</a>
-        <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Hub">GitHub</a>
+        <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Hub">GitHub</a>
       </nav>
     </div>
   </header>
@@ -40,7 +41,7 @@
 
     <section id="baseline">
       <h2>Verified Debian 12 baseline (<code>linux-v0.1.1</code>)</h2>
-      <p>The stable release images hosted at <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/releases/tag/linux-v0.1.1"><code>Solstice-Pod-Linux linux-v0.1.1</code></a> ship in two flavors sharing a single AOSP-signed boot image (<code>729.6 MHz</code> baseline CPU cap and <code>214 MHz</code> GPU cap until upstream <code>cpr3</code> voltage scaling lands):</p>
+      <p>The stable release images hosted at <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Linux/releases/tag/linux-v0.1.1"><code>OpenPod-Linux linux-v0.1.1</code></a> ship in two flavors sharing a single AOSP-signed boot image (<code>729.6 MHz</code> baseline CPU cap and <code>214 MHz</code> GPU cap until upstream <code>cpr3</code> voltage scaling lands):</p>
       <ul>
         <li><strong>Linux Desktop (<code>pod-linux612-desktop-rootfs.simg</code> / <code>pod-linux612-desktop-usb.img.gz</code>):</strong> Debian 12 ARM64 + XFCE4 with hardware-accelerated Mesa <code>freedreno</code> (<code>FD530</code>), Dual HDMI (<code>HDMI-A-1</code> + <code>ADV7533</code> <code>HDMI-A-2</code>), stereo HDMI TV audio, Venus 4K codec, Wi-Fi, Bluetooth 4.2, GbE, and Chromium. Fits inside <code>3072 MiB</code> eMMC <code>system</code> or boots straight from USB 3.0.</li>
         <li><strong>Linux Server (<code>pod-linux612-server-rootfs.simg</code>):</strong> Minimal headless Debian 12 ARM64 with official <strong>Docker CE + Compose v2</strong> (<code>iptables-legacy</code>, <code>iptable_raw</code>, <code>ip_vs</code>, <code>vxlan</code>, <code>br_netfilter</code>), SSH, and USB-C COM serial console (<code>ttyGS0</code>).</li>
@@ -83,7 +84,7 @@
       <ul>
         <li><strong>Video:</strong> Sustained <strong>1920x1080 UYVY @ 59.98 fps</strong> with zero overflows and zero SMMU faults.</li>
         <li><strong>Audio:</strong> Simultaneous 48 kHz 2-channel stereo capture (<code>QUATERNARY_MI2S_TX</code> slave -&gt; <code>MultiMedia3 Mixer QUAT_MI2S_TX</code> -&gt; <code>hw:0,2</code>).</li>
-        <li>See <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/tree/main/hdmi-capture">Solstice-Pod-Linux <code>hdmi-capture/</code></a> for patches and live <code>v4l2-ctl</code> / <code>media-ctl</code> / ALSA capture commands.</li>
+        <li>See <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Linux/tree/main/hdmi-capture">OpenPod-Linux <code>hdmi-capture/</code></a> for patches and live <code>v4l2-ctl</code> / <code>media-ctl</code> / ALSA capture commands.</li>
       </ul>
     </section>
 
@@ -110,17 +111,17 @@
 
     <section id="experimental">
       <h2>Experimental tracks (RAM-boot first)</h2>
-      <p>Two active research directories live under <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/tree/main/experimental"><code>experimental/</code></a> for single-Pod <code>fastboot boot</code> testing:</p>
+      <p>Two active research directories live under <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Linux/tree/main/experimental"><code>experimental/</code></a> for single-Pod <code>fastboot boot</code> testing:</p>
       <ul>
-        <li><strong>Nominal CPU OPPs + <code>65 °C</code> (<code>149 °F</code>) cooling map (<a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/tree/main/experimental/cpu-opp-thermal"><code>cpu-opp-thermal</code></a>):</strong> Patches a capped DTB to unlock <code>1,228.8 MHz</code> (Silver) / <code>1,248.0 MHz</code> (Gold) while keeping regulators at <code>980 mV</code> and GPU at <code>214 MHz</code>, and wires active <code>cpufreq</code> passive cooling at <code>65 °C</code> (<code>149 °F</code>). Verified with parallel SHA-256 and xorshift checks plus live throttling/recovery on one heatsink-equipped Pod; sustained physical-HDMI workloads and GPU clocks above <code>214 MHz</code> remain unverified.</li>
-        <li><strong>Ubuntu 26.04 KDE Plasma host scripts (<a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/tree/main/experimental/ubuntu26-plasma"><code>ubuntu26-plasma</code></a>):</strong> Reproducible host image scripts for Ubuntu 26.04 ARM64 + Plasma X11 (USB or resized <code>7 GiB</code> eMMC <code>userdata</code>), including PipeWire packages and SSH unit-ordering fixes. Debian 12 remains the stable <strong>Pod Patcher</strong> target.</li>
+        <li><strong>Nominal CPU OPPs + <code>65 °C</code> (<code>149 °F</code>) cooling map (<a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Linux/tree/main/experimental/cpu-opp-thermal"><code>cpu-opp-thermal</code></a>):</strong> Patches a capped DTB to unlock <code>1,228.8 MHz</code> (Silver) / <code>1,248.0 MHz</code> (Gold) while keeping regulators at <code>980 mV</code> and GPU at <code>214 MHz</code>, and wires active <code>cpufreq</code> passive cooling at <code>65 °C</code> (<code>149 °F</code>). Verified with parallel SHA-256 and xorshift checks plus live throttling/recovery on one heatsink-equipped Pod; sustained physical-HDMI workloads and GPU clocks above <code>214 MHz</code> remain unverified.</li>
+        <li><strong>Ubuntu 26.04 KDE Plasma host scripts (<a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Linux/tree/main/experimental/ubuntu26-plasma"><code>ubuntu26-plasma</code></a>):</strong> Reproducible host image scripts for Ubuntu 26.04 ARM64 + Plasma X11 (USB or resized <code>7 GiB</code> eMMC <code>userdata</code>), including PipeWire packages and SSH unit-ordering fixes. Debian 12 remains the stable <strong>OpenPod Patcher</strong> target.</li>
       </ul>
     </section>
   </main>
 
   <footer class="wrap">
     <span><a href="android.html">&larr; Android 15 TV</a></span>
-    <span><a href="tools.html">Next: Pod Patcher &amp; OpenPod &rarr;</a></span>
+    <span><a href="tools.html">Next: OpenPod Patcher &amp; OpenPod Conference &rarr;</a></span>
   </footer>
 
   <div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>

@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solstice Pod Hub: Reclaiming Mersive Solstice Pod Gen3 (SP8096)</title>
+  <title>OpenPod Hub: Reclaiming Mersive Solstice Pod Gen3 (SP8096)</title>
   <meta name="description" content="Central guide for turning retired Mersive Solstice Pod Gen3 (SP8096 / APQ8096) boxes into 4K Android 15 TV streamers, Mainline Linux 6.12 workstations, OpenPod rooms, and PoE+ clusters.">
+  <link rel="icon" type="image/png" href="images/openpod-seed-pod.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="index.html">Solstice Pod <span>Hub</span></a>
+      <a class="brand" href="index.html"><img src="images/openpod-seed-pod.png" alt="" width="26" height="26">OpenPod <span>Hub</span></a>
       <nav class="nav-links">
         <a href="index.html" class="active">Start Here</a>
         <a href="hardware.html">Hardware</a>
         <a href="android.html">Android 15 TV</a>
         <a href="linux.html">Linux 6.12</a>
-        <a href="tools.html">Tools &amp; OpenPod</a>
+        <a href="tools.html">Patcher &amp; Conference</a>
         <a href="enclosure.html">3D Enclosure</a>
         <a href="safety.html">Safety &amp; FAQ</a>
-        <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Hub">GitHub</a>
+        <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Hub">GitHub</a>
       </nav>
     </div>
   </header>
@@ -27,16 +28,16 @@
   <main class="wrap">
     <div class="hero">
       <div>
-        <h1>Solstice Pod Hub</h1>
+        <h1>OpenPod Hub</h1>
         <p class="subtitle">Reclaiming retired Mersive Solstice Pod Gen3 (<code>SP8096</code>) appliances for home theater, self-hosted Linux, wireless presentation, and compute clusters.</p>
         <div class="pills">
           <span class="pill">APQ8096 · 4 GB RAM · 16 GB eMMC</span>
           <span class="pill green">Android 15 TV</span>
           <span class="pill blue">Mainline Linux 6.12 LTS</span>
-          <span class="pill green">OpenPod + Pod Patcher</span>
+          <span class="pill green">OpenPod Conference + Patcher</span>
         </div>
         <p>Surplus <strong>Mersive Solstice Pod Gen3</strong> units are quiet, matte-black conference-room boxes built around a Qualcomm Snapdragon 820 (<code>APQ8096</code> / Inforce <code>MER-6641</code>). When licenses expire, they usually land in e-waste bins stuck on locked Android 7.1.1 and Linux 3.18.</p>
-        <p>What started as cracking open one retired box on the bench turned into four open-source code repositories and an ongoing 3D-printed enclosure track. This hub puts the whole journey in one place so you can inspect the board safely, pick an OS path, flash or RAM-boot with <strong>Pod Patcher</strong>, and switch setups anytime without touching factory calibration.</p>
+        <p>What started as cracking open one retired box on the bench turned into four open-source code repositories and an ongoing 3D-printed enclosure track. This hub puts the whole journey in one place so you can inspect the board safely, pick an OS path, flash or RAM-boot with <strong>OpenPod Patcher</strong>, and switch setups anytime without touching factory calibration.</p>
       </div>
       <figure class="hero-card">
         <img src="images/solstice-pod-gen3-stock.png" alt="Mersive Solstice Pod Gen3 (SP8096) front panel">
@@ -54,7 +55,7 @@
           <p>The stock case has zero external buttons, so the first win was peeling the 4 rubber feet to find internal <code>S3</code> (<code>VOL-</code>) right beside front USB-C, wiring an FT232H breakout onto <code>P9</code> UART for early kernel traces, and mapping Qualcomm's hard <code>32 MB</code> <code>aboot</code> boot-image wall.</p>
         </div>
         <div class="story-item">
-          <h3><span class="story-num">2</span>Android 15 TV (<code>Solstice-Pod-Android</code>)</h3>
+          <h3><span class="story-num">2</span>Android 15 TV (<code>OpenPod-Android</code>)</h3>
           <p>Grafting LG G5 (<code>h850</code>) system images with Xiaomi Mi 5 (<code>gemini</code>) Wi-Fi/BT HALs onto a clean 28-patch Linux <code>4.4.302</code> kernel brought up 4K@60 HDMI 1 (<code>GPIO 127</code>) and native HDMI-CEC (removing LG's <code>#define BLOCK_CEC</code>). Swapping out smartphone thermal rules that had pinned the Adreno 530 at <code>133 MHz</code> cut cold boot by 33 seconds and dropped UI jank from <code>43%</code> to <code>5%</code>.</p>
         </div>
         <div class="story-item">
@@ -62,8 +63,8 @@
           <p>Moving past Linux 4.4 meant patching mainline <code>arm-smmu</code> (<code>qcom,skip-init</code>) to stop TrustZone XPU resets, fixing <code>fbdev</code> VRAM ops, tracing <code>TC358840</code> HDMI-IN audio to <code>QUAT_MI2S</code>, and wiring five Pods over PoE+ into a 20-core Docker Swarm, OpenMPI, and distributed <code>llama.cpp</code> cluster.</p>
         </div>
         <div class="story-item">
-          <h3><span class="story-num">4</span>Pod Patcher &amp; OpenPod</h3>
-          <p>To keep people from fighting manual shell scripts, <strong>Pod Patcher</strong> wrapped backups, flashing, and app/Docker provisioning into one cross-platform Rust GUI. For local presentation rooms, <strong>OpenPod</strong> grew from a quick web prototype into a self-contained Android TV APK with a bundled Go server, scan-and-join WebRTC, Phase 2 HDMI-IN, and Dual-Display.</p>
+          <h3><span class="story-num">4</span>OpenPod Patcher &amp; OpenPod Conference</h3>
+          <p>To keep people from fighting manual shell scripts, <strong>OpenPod Patcher</strong> wrapped backups, flashing, and app/Docker provisioning into one cross-platform Rust GUI. For local presentation rooms, <strong>OpenPod</strong> grew from a quick web prototype into a self-contained Android TV APK with a bundled Go server, scan-and-join WebRTC, Phase 2 HDMI-IN, and Dual-Display.</p>
         </div>
         <div class="story-item">
           <h3><span class="story-num">5</span>C64C Resin Enclosure (in progress)</h3>
@@ -84,7 +85,7 @@
           </div>
           <div class="card-links">
             <a href="android.html">Read the Android guide</a>
-            <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android/releases/tag/v0.2.0">v0.2.0 Release</a>
+            <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Android/releases/tag/v0.2.0">v0.2.0 Release</a>
           </div>
         </div>
 
@@ -96,31 +97,31 @@
           </div>
           <div class="card-links">
             <a href="linux.html">Read the Linux guide</a>
-            <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/releases/tag/linux-v0.1.1">linux-v0.1.1 Images</a>
+            <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Linux/releases/tag/linux-v0.1.1">linux-v0.1.1 Images</a>
           </div>
         </div>
 
         <div class="card">
           <div>
             <span class="tag ok">Local Collaboration</span>
-            <h3 style="margin-top: 10px;">OpenPod v1.0.0 (Android TV App)</h3>
+            <h3 style="margin-top: 10px;">OpenPod Conference (Android TV App)</h3>
             <p>Self-contained Android TV APK (<code>io.openpod.tv</code>) bundling its Go server for frameless WebRTC screen sharing, scan-and-join QR auto-PIN, Touchless Markup, signage, room calendars, and Home Assistant MQTT with no cloud account.</p>
           </div>
           <div class="card-links">
             <a href="tools.html#openpod">Explore OpenPod</a>
-            <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod/releases/tag/v1.0.0">v1.0.0 APK Release</a>
+            <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Conference/releases/tag/v1.0.0">v1.0.0 APK Release</a>
           </div>
         </div>
 
         <div class="card">
           <div>
             <span class="tag ok">Required Utility</span>
-            <h3 style="margin-top: 10px;">Pod Patcher Desktop App (v0.2.2)</h3>
+            <h3 style="margin-top: 10px;">OpenPod Patcher Desktop App (v0.2.2)</h3>
             <p>Single-file Windows, macOS, and Linux Rust GUI that checks USB drivers, fetches Android Platform Tools, flashes/upgrades Android or Linux, takes SHA-256 backups, and installs 34 Android TV apps (including OpenPod) or 20 Linux/Docker tools.</p>
           </div>
           <div class="card-links">
-            <a href="tools.html#patcher">See Pod Patcher guide</a>
-            <a href="https://github.com/NotADevIAmaMeatPopsicle/Pod-Patcher/releases/latest">Download v0.2.2</a>
+            <a href="tools.html#patcher">See OpenPod Patcher guide</a>
+            <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenOpenPod-Patcher/releases/latest">Download v0.2.2</a>
           </div>
         </div>
 
@@ -143,7 +144,7 @@
       <div class="story-list">
         <div class="story-item">
           <h3><span class="story-num">1</span>Back up before you write anything</h3>
-          <p>Use <strong>Pod Patcher</strong> (Backup &amp; Restore tab) or <code>adb pull</code> while the stock OS is still running, or keep a copy of <code>boot</code>, <code>recovery</code>, <code>persist</code>, <code>modem</code>, and <code>bt_firmware</code> with SHA-256 checksums off the device.</p>
+          <p>Use <strong>OpenPod Patcher</strong> (Backup &amp; Restore tab) or <code>adb pull</code> while the stock OS is still running, or keep a copy of <code>boot</code>, <code>recovery</code>, <code>persist</code>, <code>modem</code>, and <code>bt_firmware</code> with SHA-256 checksums off the device.</p>
         </div>
         <div class="story-item">
           <h3><span class="story-num">2</span>Know where internal <code>VOL-</code> (<code>S3</code>) lives</h3>
@@ -155,7 +156,7 @@
         </div>
         <div class="story-item">
           <h3><span class="story-num">4</span>Switch OSes anytime without bricking calibration</h3>
-          <p>Because Android 15 TV and Mainline Linux 6.12 both leave <code>persist</code>, <code>modem</code>, <code>bt_firmware</code>, and <code>aboot</code> untouched, moving a Pod between Android 15 TV and Debian 12 only takes a <code>boot</code> + <code>system</code> flash in Pod Patcher.</p>
+          <p>Because Android 15 TV and Mainline Linux 6.12 both leave <code>persist</code>, <code>modem</code>, <code>bt_firmware</code>, and <code>aboot</code> untouched, moving a Pod between Android 15 TV and Debian 12 only takes a <code>boot</code> + <code>system</code> flash in OpenPod Patcher.</p>
         </div>
       </div>
     </section>
@@ -173,24 +174,24 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/Pod-Patcher">Pod-Patcher</a></strong></td>
+              <td><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenOpenPod-Patcher">OpenPod-Patcher</a></strong></td>
               <td>Single-file Rust GUI flasher, keep-data upgrader, SHA-256 backup/restore, Android TV app downloader (34 apps including OpenPod), Linux SSH/Docker stack installer (20 items)</td>
-              <td><a href="https://github.com/NotADevIAmaMeatPopsicle/Pod-Patcher/releases/tag/v0.2.2"><code>v0.2.2</code></a> release + <code>main</code> updates</td>
+              <td><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenOpenPod-Patcher/releases/tag/v0.2.2"><code>v0.2.2</code></a> release + <code>main</code> updates</td>
             </tr>
             <tr>
-              <td><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android">Solstice-Pod-Android</a></strong></td>
+              <td><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Android">OpenPod-Android</a></strong></td>
               <td>Reproducible Android 15 (LineageOS 22.2) port on Linux 4.4.302: clean <code>0001-0028</code> kernel patches, <code>pod-cec-daemon</code>, tuned thermal/power profiles, and donor image builder</td>
-              <td><a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android/releases/tag/v0.2.0"><code>v0.2.0</code></a> (source-only)</td>
+              <td><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Android/releases/tag/v0.2.0"><code>v0.2.0</code></a> (source-only)</td>
             </tr>
             <tr>
-              <td><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux">Solstice-Pod-Linux</a></strong></td>
+              <td><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Linux">OpenPod-Linux</a></strong></td>
               <td>Mainline Linux <code>6.12.22</code> LTS kernel patches, custom DTS, defconfig, live <code>TC358840</code> 1080p60 + <code>QUAT_MI2S</code> capture pipeline, <code>HARDWARE.md</code>, and experimental scripts</td>
-              <td><a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/releases/tag/linux-v0.1.1"><code>linux-v0.1.1</code></a> (prebuilt Debian 12 + Docker images)</td>
+              <td><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Linux/releases/tag/linux-v0.1.1"><code>linux-v0.1.1</code></a> (prebuilt Debian 12 + Docker images)</td>
             </tr>
             <tr>
-              <td><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod">OpenPod</a></strong></td>
+              <td><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Conference">OpenPod-Conference</a></strong></td>
               <td>Self-contained Android TV wireless &amp; wired collaboration APK (<code>io.openpod.tv</code>): bundled static Go engine, scan-and-join QR auto-PIN, WebRTC, Touchless Markup, signage, calendar, MQTT, Phase 2 <code>TC358840</code> HDMI-IN, and Dual-Display (<code>HDMI 1</code> + <code>HDMI 2</code>) on <code>main</code></td>
-              <td><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod/releases/tag/v1.0.0"><code>v1.0.0</code></a> (signed <code>openpod-tv.apk</code>)</td>
+              <td><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Conference/releases/tag/v1.0.0"><code>v1.0.0</code></a> (signed <code>openpod-tv.apk</code>)</td>
             </tr>
           </tbody>
         </table>
@@ -199,7 +200,7 @@
   </main>
 
   <footer class="wrap">
-    <span>Solstice Pod Hub · Independent open-source community documentation for <code>SP8096</code> hardware</span>
+    <span>OpenPod Hub · Independent open-source community documentation for <code>SP8096</code> hardware</span>
     <span><a href="hardware.html">Next: Hardware internals &rarr;</a></span>
   </footer>
 

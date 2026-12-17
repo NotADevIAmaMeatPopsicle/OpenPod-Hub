@@ -3,23 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hardware Inside SP8096 (Inforce MER-6641) · Solstice Pod Hub</title>
+  <title>Hardware Inside SP8096 (Inforce MER-6641) · OpenPod Hub</title>
   <meta name="description" content="PCB layout, interfaces, P9 UART, SW1 header continuity measurements, eMMC partitions, and storage guidance for the Mersive Solstice Pod Gen3 (SP8096 / Inforce MER-6641).">
+  <link rel="icon" type="image/png" href="images/openpod-seed-pod.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="index.html">Solstice Pod <span>Hub</span></a>
+      <a class="brand" href="index.html"><img src="images/openpod-seed-pod.png" alt="" width="26" height="26">OpenPod <span>Hub</span></a>
       <nav class="nav-links">
         <a href="index.html">Start Here</a>
         <a href="hardware.html" class="active">Hardware</a>
         <a href="android.html">Android 15 TV</a>
         <a href="linux.html">Linux 6.12</a>
-        <a href="tools.html">Tools &amp; OpenPod</a>
+        <a href="tools.html">Patcher &amp; Conference</a>
         <a href="enclosure.html">3D Enclosure</a>
         <a href="safety.html">Safety &amp; FAQ</a>
-        <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Hub">GitHub</a>
+        <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Hub">GitHub</a>
       </nav>
     </div>
   </header>
@@ -165,7 +166,7 @@
       <div class="callout warn">
         <strong>Storage &amp; expansion note:</strong> While the factory DT contains reference entries for <code>sdhci@74a4900</code> (<code>SDC2</code>) and <code>pcie@00608000</code> (<code>PCIe1</code>), no physical microSD socket or PCIe SSD lane routing is proven on <code>MER-6641</code>. For extra Linux storage, use internal <code>userdata</code>/<code>sti</code> eMMC partitions or a verified <strong>SuperSpeed USB 3.0 SSD</strong> on the rear Type-A ports (legacy USB 2.0 flash drives top out around <code>~24 MB/s</code> sequential read vs. <code>~136 MB/s</code> on internal eMMC).
       </div>
-      <p>Full hardware notes live in <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/blob/main/docs/HARDWARE.md">Solstice-Pod-Linux <code>docs/HARDWARE.md</code></a>, and full calibrated board coordinates plus 3D-printable SLA resin enclosure files live on the <a href="enclosure.html#measurements">3D Enclosure &amp; Measurements</a> page.</p>
+      <p>Full hardware notes live in <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Linux/blob/main/docs/HARDWARE.md">OpenPod-Linux <code>docs/HARDWARE.md</code></a>, and full calibrated board coordinates plus 3D-printable SLA resin enclosure files live on the <a href="enclosure.html#measurements">3D Enclosure &amp; Measurements</a> page.</p>
     </section>
   </main>
 
